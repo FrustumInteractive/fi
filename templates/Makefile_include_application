@@ -175,6 +175,10 @@ OBJECTS+=$(patsubst %, $(OBJDIR)/%, $(CXX_FILES:.cpp=.o))
 OBJECTS+=$(patsubst %, $(OBJDIR)/%, $(OBJC_FILES:.m=.o))
 OBJECTS+=$(patsubst %, $(OBJDIR)/%, $(OBJCXX_FILES:.mm=.o))
 
+# Application code constructs public fiGfx types; do not reuse objects built
+# against an older API/Renderer layout after relinking a changed static library.
+$(OBJECTS): $(wildcard $(TOPDIR)/projects/fiGfx/include/fi/gfx/api/*.h $(TOPDIR)/projects/fiGfx/include/fi/gfx/geometry/*.h $(TOPDIR)/projects/fiGfx/include/fi/gfx/scene/*.h)
+
 
 ### add include & lib path from dependencies
 INCDIR+=$(patsubst %, -I%/include, $(DEPENDENCIES))

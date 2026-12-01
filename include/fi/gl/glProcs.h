@@ -66,6 +66,11 @@ extern "C" {
 	extern PFNGLFRONTFACEPROC glFrontFace;
 	extern PFNGLBLENDFUNCPROC glBlendFunc;
 	extern PFNGLDEPTHFUNCPROC glDepthFunc;
+	extern PFNGLGETFLOATVPROC glGetFloatv;
+	extern PFNGLGETBOOLEANVPROC glGetBooleanv;
+	extern PFNGLISENABLEDPROC glIsEnabled;
+	extern PFNGLCOLORMASKPROC glColorMask;
+	extern PFNGLCLEARDEPTHPROC glClearDepth;
 	extern PFNGLDEPTHMASKPROC glDepthMask;
 
 	extern PFNGLREADPIXELSPROC glReadPixels;
