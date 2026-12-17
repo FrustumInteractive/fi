@@ -62,6 +62,11 @@ ifdef WEB
 		WEB_BUILD_VARIANT=web_gles2
 		DEFINES +=-DWEB -D_GLES2 $(CXXFLAGS_WEB)
 	endif
+	ifeq ($(WEB_PTHREADS),1)
+		WEB_BUILD_VARIANT := $(WEB_BUILD_VARIANT)_pthread
+		DEFINES += -pthread
+		LDFLAGS += -pthread
+	endif
 	C_FILES +=$(C_FILES_WEB)
 	CXX_FILES +=$(CXX_FILES_WEB)
 	DEPENDENCIES +=$(DEP_WEB)
